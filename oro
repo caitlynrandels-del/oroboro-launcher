@@ -1,0 +1,129 @@
+#!/bin/bash
+# oro - Oroboro Launcher
+# Automates taking source files/projects to runnable apps
+# Supports: HTML (browser), Python (run), Swift/VisionOS (xcodebuild + simulator)
+# Usage: oro [path]   or   oro run [path]
+# Place in ~/bin and add to PATH, or run with full path.
+
+set -euo pipefail
+
+ORO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORK_DIR="${1:-.}"
+MODE="${2:-auto}"
+
+# Colors
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+NC='\033[0m' # No Color
+
+log() { echo -e "${GREEN}[oro]${NC} $1"; }
+warn() { echo -e "${YELLOW}[oro]${NC} $1"; }
+err() { echo -e "${RED}[oro]${NC} $1"; exit 1; }
+
+# Detect type
+detect_type() {
+  if [[ -d "$1" ]]; then
+    if find "$1" -name "*.xcodeproj" -o -name "*.xcworkspace" | grep -q .; then
+      echo "xcode"
+    elif find "$1" -name "*.swift" | grep -q .; then
+      echo "swift"
+    elif find "$1" -name "index.html" -o -name "*.html" | grep -q .; then
+      echo "html"
+    elif find "$1" -name "*.py" | grep -q .; then
+      echo "python"
+    else
+      echo "unknown"
+    fi
+  else
+    case "$1" in
+      *.html) echo "html" ;;
+      *.py) echo "python" ;;
+      *.swift) echo "swift" ;;
+      *) echo "unknown" ;;
+    esac
+  fi
+}
+
+# Serve HTML
+serve_html() {
+  local path="$1"
+  local dir
+  if [[ -f "$path" ]]; then
+    dir="$(dirname "$path")"
+  else
+    dir="$path"
+  fi
+  log "Serving HTML from $dir on http://localhost:8000"
+  log "Open in browser. Press Ctrl+C to stop."
+  cd "$dir"
+  python3 -m http.server 8000 || python -m SimpleHTTPServer 8000
+}
+
+# Run Python
+run_python() {
+  local path="$1"
+  if [[ -f "$path" ]]; then
+    log "Running Python: $path"
+    python3 "$path" || python "$path"
+  else
+    # Find main.py or similar
+    local main
+    main=$(find "$path" -maxdepth 2 -name "main.py" -o -name "app.py" -o -name "run.py" | head -1)
+    if [[ -n "$main" ]]; then
+      log "Running $main"
+      python3 "$main" || python "$main"
+    else
+      err "No Python entry point found in $path"
+    fi
+  fi
+}
+
+# Build & launch VisionOS / Xcode
+build_xcode() {
+  local path="$1"
+  local proj
+  proj=$(find "$path" -name "*.xcodeproj" -o -name "*.xcworkspace" | head -1)
+  if [[ -z "$proj" ]]; then
+    warn "No Xcode project found. Attempting to create a minimal one for Swift files..."
+    # Simple fallback: compile single Swift if possible
+    local swift
+    swift=$(find "$path" -name "*.swift" | head -1)
+    if [[ -n "$swift" ]]; then
+      log "Compiling single Swift file with swiftc (limited, no VisionOS features)"
+      swiftc -o /tmp/oro_app "$swift" && /tmp/oro_app
+      return
+    fi
+    err "No Xcode project and no Swift files to compile."
+  fi
+
+  log "Building Xcode project: $proj"
+  # Prefer visionOS simulator if available
+  local dest="platform=visionOS Simulator,name=Apple Vision Pro"
+  if ! xcrun simctl list devices | grep -q "Apple Vision Pro"; then
+    dest="platform=iOS Simulator,name=iPhone 15 Pro"
+    warn "Vision Pro simulator not found, falling back to iOS simulator."
+  fi
+
+  xcodebuild -project "$proj" -scheme "$(basename "$proj" .xcodeproj)" -destination "$dest" -configuration Debug build || \
+  xcodebuild -workspace "$proj" -scheme "$(basename "$proj" .xcworkspace)" -destination "$dest" -configuration Debug build
+
+  log "Build complete. Launching in simulator..."
+  # Open simulator and install (simplified; real install needs .app path)
+  open -a Simulator
+  log "Simulator opened. Drag the built .app from DerivedData or use Xcode Organizer for full install if needed."
+  log "Tip: For Vision Pro device, use Xcode > Window > Devices and Simulators after build."
+}
+
+# Main
+TYPE=$(detect_type "$WORK_DIR")
+log "Detected type: $TYPE in $WORK_DIR"
+
+case "$TYPE" in
+  html) serve_html "$WORK_DIR" ;;
+  python) run_python "$WORK_DIR" ;;
+  xcode|swift) build_xcode "$WORK_DIR" ;;
+  *) err "Unknown project type. Supported: HTML, Python, Xcode/Swift (VisionOS)" ;;
+esac
+
+log "Done. Oroboro launcher finished."
