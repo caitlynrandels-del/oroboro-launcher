@@ -1,0 +1,295 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		48FD2000E7B85F331A438FCA /* PrescriptionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3430AC40C265888EAE872E5 /* PrescriptionModels.swift */; };
+		E4D9BAA0C1C9BD3B1A66B43C /* AcuityTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 404B09A21B5A34E2CCF8E743 /* AcuityTestView.swift */; };
+		0A8C04B862650C2C163D51DE /* AstigmatismTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0535DAC97540325093D736B /* AstigmatismTestView.swift */; };
+		151BBEFCF493A1ED51BCF049 /* BlurMatchingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7692A2EFD4C7DFD5CE1DD55 /* BlurMatchingView.swift */; };
+		A009B0D4EBE6988FCABFA552 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 315DB21B23B8D456338185BA /* ContentView.swift */; };
+		725A4B0E96FED75A7D4A6BA7 /* ResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56599FF572C11646FAFD80D5 /* ResultsView.swift */; };
+		B4156A22E5F2D94A0755192B /* VisionRxGuesstimateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C3A3376AA891F238DC2FC22 /* VisionRxGuesstimateApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		C79499F88C5E790B70AE53EB /* VisionRxGuesstimate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VisionRxGuesstimate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3430AC40C265888EAE872E5 /* PrescriptionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrescriptionModels.swift; sourceTree = "<group>"; };
+		404B09A21B5A34E2CCF8E743 /* AcuityTestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcuityTestView.swift; sourceTree = "<group>"; };
+		F0535DAC97540325093D736B /* AstigmatismTestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AstigmatismTestView.swift; sourceTree = "<group>"; };
+		D7692A2EFD4C7DFD5CE1DD55 /* BlurMatchingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlurMatchingView.swift; sourceTree = "<group>"; };
+		315DB21B23B8D456338185BA /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		56599FF572C11646FAFD80D5 /* ResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsView.swift; sourceTree = "<group>"; };
+		1C3A3376AA891F238DC2FC22 /* VisionRxGuesstimateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionRxGuesstimateApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		50EB3ED6DFBEA71CD967BB21 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B3634A67F4FB3AFC483FB167 /* VisionRxGuesstimate */ = {
+			isa = PBXGroup;
+			children = (
+				6645E0EC6A7224CBE9F1320C /* Products */,
+				9C36A733AF81531318F028C2 /* VisionRxGuesstimate */,
+			);
+			sourceTree = "<group>";
+		};
+		6645E0EC6A7224CBE9F1320C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C79499F88C5E790B70AE53EB /* VisionRxGuesstimate.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9C36A733AF81531318F028C2 /* VisionRxGuesstimate */ = {
+			isa = PBXGroup;
+			children = (
+				5D057C9D5BB28A36884E5DB8 /* Models */,
+				4A07C27040D5B666E670A67F /* Views */,
+				1C3A3376AA891F238DC2FC22 /* VisionRxGuesstimateApp.swift */,
+			);
+			path = VisionRxGuesstimate;
+			sourceTree = "<group>";
+		};
+		5D057C9D5BB28A36884E5DB8 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C3430AC40C265888EAE872E5 /* PrescriptionModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		4A07C27040D5B666E670A67F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				404B09A21B5A34E2CCF8E743 /* AcuityTestView.swift */,
+				F0535DAC97540325093D736B /* AstigmatismTestView.swift */,
+				D7692A2EFD4C7DFD5CE1DD55 /* BlurMatchingView.swift */,
+				315DB21B23B8D456338185BA /* ContentView.swift */,
+				56599FF572C11646FAFD80D5 /* ResultsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CB4F5EDBF0AFA5743B3C2FA5 /* VisionRxGuesstimate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FC4723B08A83CA3D6502DD3A /* Build configuration list for PBXNativeTarget "VisionRxGuesstimate" */;
+			buildPhases = (
+				CA884D55A50B76A3075533F5 /* Sources */,
+				50EB3ED6DFBEA71CD967BB21 /* Frameworks */,
+				5F0D092D7DAC44BC49B77E8A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VisionRxGuesstimate;
+			productName = VisionRxGuesstimate;
+			productReference = C79499F88C5E790B70AE53EB /* VisionRxGuesstimate.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0E5CFA7247FA2F068DD35EA7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					CB4F5EDBF0AFA5743B3C2FA5 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = D7F4AE2147F6C328CD7F0C92 /* Build configuration list for PBXProject "VisionRxGuesstimate" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B3634A67F4FB3AFC483FB167;
+			productRefGroup = 6645E0EC6A7224CBE9F1320C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CB4F5EDBF0AFA5743B3C2FA5 /* VisionRxGuesstimate */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5F0D092D7DAC44BC49B77E8A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CA884D55A50B76A3075533F5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48FD2000E7B85F331A438FCA /* PrescriptionModels.swift in Sources */,
+				E4D9BAA0C1C9BD3B1A66B43C /* AcuityTestView.swift in Sources */,
+				0A8C04B862650C2C163D51DE /* AstigmatismTestView.swift in Sources */,
+				151BBEFCF493A1ED51BCF049 /* BlurMatchingView.swift in Sources */,
+				A009B0D4EBE6988FCABFA552 /* ContentView.swift in Sources */,
+				725A4B0E96FED75A7D4A6BA7 /* ResultsView.swift in Sources */,
+				B4156A22E5F2D94A0755192B /* VisionRxGuesstimateApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F2AEB519C59D9DAAED4D066C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = gnu++20;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1 $(inherited)";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = xros;
+				STRING_CATALOG_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = -Onone;
+			};
+			name = Debug;
+		};
+		56D4F4A5EF4FE94589207E13 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = gnu++20;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf-with-dsym;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = xros;
+				STRING_CATALOG_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = -O;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EEB0A31D97348700E6267714 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = VisionRxGuesstimate;
+				INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.healthcare;
+				INFOPLIST_KEY_NSHandsTrackingUsageDescription = "Used for pinch and spatial interaction in the app.";
+				INFOPLIST_KEY_NSWorldSensingUsageDescription = "Used to place content in your space.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.caitlynrandels.VisionRxGuesstimate;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Debug;
+		};
+		8C04D47519B57A6D438B7BE6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = VisionRxGuesstimate;
+				INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.healthcare;
+				INFOPLIST_KEY_NSHandsTrackingUsageDescription = "Used for pinch and spatial interaction in the app.";
+				INFOPLIST_KEY_NSWorldSensingUsageDescription = "Used to place content in your space.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.caitlynrandels.VisionRxGuesstimate;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D7F4AE2147F6C328CD7F0C92 /* Build configuration list for PBXProject "VisionRxGuesstimate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2AEB519C59D9DAAED4D066C /* Debug */,
+				56D4F4A5EF4FE94589207E13 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FC4723B08A83CA3D6502DD3A /* Build configuration list for PBXNativeTarget "VisionRxGuesstimate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EEB0A31D97348700E6267714 /* Debug */,
+				8C04D47519B57A6D438B7BE6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0E5CFA7247FA2F068DD35EA7 /* Project object */;
+}
