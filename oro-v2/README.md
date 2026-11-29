@@ -1,4 +1,4 @@
-> **oro-v2/ is the newer, more complete version of the Oroboro launcher** (staged 27 Nov 2026). The files at the repository root (`README.md`, `oro`) are the original, simpler version and are left untouched. Binary files from the local folder (`VisionRxGuesstimate-xcode.zip`) are not included here; regenerate the Xcode project with `lib/gen_xcode.py`. Speculative/experimental tooling; no clinical claims (the VisionRxGuesstimate sample is a rough demo, not a medical device or advice).
+> **The current Oroboro launcher now also lives at the repository root** (`./oro`, `Makefile`, `PROCESS.md`, `lib/`, `apps/`, `knowledge/`). This `oro-v2/` directory is a preserved copy of that same version. The original, simpler script and README are in `oro-v1/`. Binary files from the local folder (`VisionRxGuesstimate-xcode.zip`) are not included here; regenerate the Xcode project with `lib/gen_xcode.py`. Speculative/experimental tooling; no clinical claims (the VisionRxGuesstimate sample is a rough demo, not a medical device or advice).
 
 # oro — from a file to a running app
 
